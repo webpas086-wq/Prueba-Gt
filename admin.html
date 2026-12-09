@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel GT Parfum</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+
+<!-- Entrada con contraseña -->
+<section class="gate" id="gate" hidden>
+  <form id="gateForm" autocomplete="off">
+    <img src="logo.webp" alt="GT Parfum Cañete" width="84" height="84">
+    <h1>Panel de administración</h1>
+    <p>Escribe tu contraseña para cambiar precios, unidades y perfumes.</p>
+    <label class="fld"><span>Contraseña</span><input id="gatePass" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="gateErr" role="alert" hidden>Contraseña incorrecta.</p>
+    <button class="btn solid" type="submit">Entrar</button>
+    <a class="back" href="index.html">Volver a la tienda</a>
+  </form>
+</section>
+
+<p class="boot" id="boot">Cargando el panel…</p>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="left">
+        <a class="brand" href="index.html" aria-label="Ver la tienda">
+          <img src="logo.webp" alt="" width="44" height="44">
+          <span><b>GT PARFUM</b><small>Panel</small></span>
+        </a>
+      </div>
+      <div class="hbtns">
+        <a class="btn-line" href="index.html" target="_blank" rel="noopener">Ver tienda</a>
+        <button class="btn-line" id="logout" type="button">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pubbar" id="pubbar">
+    <div class="wrap pubin">
+      <p class="status" id="status" aria-live="polite"><i class="dot"></i><span id="statusTxt">Todo publicado</span></p>
+      <div class="pbtns">
+        <button class="btn solid" id="btnCopy" type="button">Copiar cambios</button>
+        <button class="btn" id="btnDown" type="button">Descargar</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap adm-main">
+    <section class="panel" id="how">
+      <details id="howD">
+        <summary class="ph">Cómo publicar mis cambios</summary>
+        <ol class="steps2">
+          <li>Haz tus cambios aquí. Se guardan solos en este navegador, pero todavía <b>no se ven en la tienda</b>.</li>
+          <li>Toca <b>Copiar cambios</b>.</li>
+          <li>Entra a tu repositorio en GitHub, abre el archivo <b>productos.js</b> y toca el lápiz (Edit).</li>
+          <li>Borra todo el texto, pega lo que copiaste y toca <b>Commit changes</b>.</li>
+          <li>Espera uno o dos minutos y recarga la tienda. Los cambios ya se ven.</li>
+        </ol>
+        <p class="hint">Si prefieres subir un archivo, toca <b>Descargar</b> y súbelo a GitHub con <b>Add file → Upload files</b>, sin cambiarle el nombre (productos.js). Tamaño actual del archivo: <b id="fsize">—</b>.</p>
+        <label class="fld" id="fallbackBox" hidden><span>Si no se copió solo, copia este texto</span><textarea id="fallback" rows="5" readonly></textarea></label>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2 class="ph">Ajustes de la tienda</h2>
+      <div class="fields">
+        <label class="fld"><span>WhatsApp (solo números, con código de país)</span><input id="sWa" type="tel" inputmode="numeric" placeholder="51940686509"></label>
+        <label class="fld"><span>Cómo se muestra el número</span><input id="sTel" type="text" placeholder="+51 940 686 509"></label>
+        <label class="fld"><span>Moneda</span><input id="sMon" type="text" maxlength="6" placeholder="S/"></label>
+      </div>
+      <div class="fields passrow">
+        <label class="fld"><span>Cambiar contraseña</span><input id="sPass" type="password" autocomplete="new-password" placeholder="Nueva contraseña (mínimo 4)"></label>
+        <button class="btn" id="btnPass" type="button">Guardar contraseña</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="phead">
+        <h2 class="ph">Catálogo <span class="cnt" id="cnt"></span></h2>
+        <button class="btn gold" id="btnAdd" type="button">+ Agregar perfume</button>
+      </div>
+
+      <details class="bulk" id="bulk">
+        <summary>Cambiar varios a la vez</summary>
+        <div class="fields">
+          <label class="fld"><span>Presentación</span><select id="bPres"></select></label>
+          <label class="fld"><span>A cuáles</span>
+            <select id="bTipo"><option value="todos">Todos</option><option value="ar">Árabes</option><option value="di">Diseñador</option><option value="set">Sets</option></select>
+          </label>
+          <label class="fld"><span>Qué hacer</span>
+            <select id="bAcc">
+              <option value="precio">Poner este precio</option>
+              <option value="pct">Subir o bajar precios en %</option>
+              <option value="stock">Poner estas unidades</option>
+              <option value="nolimit">Quitar límite de unidades</option>
+              <option value="on">Vender (activar)</option>
+              <option value="off">No vender (desactivar)</option>
+            </select>
+          </label>
+          <label class="fld" id="bValBox"><span id="bValLbl">Valor</span><input id="bVal" type="number" inputmode="decimal" step="0.01"></label>
+        </div>
+        <button class="btn solid" id="bGo" type="button">Aplicar</button>
+        <p class="hint" id="bMsg" role="status"></p>
+      </details>
+
+      <div class="tools">
+        <input id="fq" type="search" placeholder="Buscar perfume" aria-label="Buscar perfume" autocomplete="off">
+        <select id="ft" aria-label="Filtrar por tipo">
+          <option value="todos">Todos</option><option value="ar">Árabes</option><option value="di">Diseñador</option><option value="set">Sets</option><option value="oculto">Ocultos</option><option value="agotado">Agotados</option><option value="sinprecio">Sin precio</option>
+        </select>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="bottle.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
